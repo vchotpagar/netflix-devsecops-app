@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netflix-demo-deployment
+  labels:
+    app: netflix-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: netflix-demo
+  template:
+    metadata:
+      labels:
+        app: netflix-demo
+    spec:
+      containers:
+      - name: netflix-demo
+        image: REPLACE_WITH_ECR_IMAGE_URI:latest
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
