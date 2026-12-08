@@ -24,10 +24,10 @@ pipeline {
             }
         }
 
-        stage('3. SonarQube Code Quality') {
+        stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Server') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=netflix-demo'
+            sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=netflix-demo'
                 }
             }
         }
